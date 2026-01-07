@@ -2,18 +2,16 @@
 name = "lora-mcp"
 version = "0.1.0"
 description = ""
-authors = [
-    {name = "Yurii Shkoropad",email = "lvivgeorge@gmail.com"}
-]
+authors = [{ name = "Yurii Shkoropad", email = "lvivgeorge@gmail.com" }]
 readme = "README.md"
 requires-python = ">=3.12,<4.0"
 dependencies = [
-    "lora-hardware-model @ git+ssh://git@github.com/georgelviv/lora-hardware-model.git",
-    "fastmcp (>=2.14.2,<3.0.0)"
+  "lora-hardware-model @ git+ssh://git@github.com/georgelviv/lora-hardware-model.git",
+  "fastmcp (>=2.14.2,<3.0.0)",
 ]
 
 [tool.poetry]
-packages = [{include = "lora_mcp", from = "src"}]
+packages = [{ include = "lora_mcp", from = "src" }]
 
 [build-system]
 requires = ["poetry-core>=2.0.0,<3.0.0"]
