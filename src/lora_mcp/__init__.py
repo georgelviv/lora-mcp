@@ -1,1 +1,1 @@
-from .mcp import mcp
+from .mcp import LoraMCP
