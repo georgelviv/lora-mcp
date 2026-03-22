@@ -9,24 +9,30 @@ class LoraMCP:
     self.mcp: FastMCP | None = None
 
   async def setup(self):
-    port_filter = "/dev/cu.usbserial-59680236201"
+    port_filter = "/dev/cu.usbserial"
     self.lora = LoraHardwareModel(logger, port_filter=port_filter)
 
     self.mcp = FastMCP("LoraMCP")
     self._register_tools()
+    
 
   def _register_tools(self):
       @self.mcp.tool()
-      async def ping(id: int) -> State:
+      async def lora_start():
+        await self.lora.stop()
         await self.lora.start()
-        return await self.lora.ping(id)
 
       @self.mcp.tool()
-      async def config_get() -> Action:
+      async def lora_ping(id: int) -> State:
+        results = await self.lora.ping(id)
+        return results
+
+      @self.mcp.tool()
+      async def lora_config_get() -> Action:
         return await self.lora.config_get()
 
       @self.mcp.tool()
-      async def config_sync(id: int, params: Action) -> bool:
+      async def lora_config_sync(id: int, params: Action) -> bool:
         return await self.lora.config_sync(id, params)
 
   def run(self, port: int = 8000):
